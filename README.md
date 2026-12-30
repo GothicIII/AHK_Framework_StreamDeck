@@ -70,7 +70,7 @@ Please look into plugins/com.gothiciii.debug.ahk for examples.
 7. Restart StreamDeck.
 
 ### Shipped plugins
-Look Here
+Look [Here](https://github.com/GothicIII/AHK_Framework_StreamDeck/blob/main/Plugins/README.MD)
 
 ### ToDo
 Implement custom event: longkeypress
