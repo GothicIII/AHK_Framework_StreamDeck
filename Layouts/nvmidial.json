@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+    "id": "powerctrl",
+	"controller": "Encoder",
+    "items": [
+        {
+			"background": "",
+            "key": "bar2",
+            "type": "bar",
+            "rect": [12, 58, 176, 30],
+			"value": 15,
+			"range": { "min": 15, "max": 45 },
+			"subtype": 2,
+			"bar_fill_c": "0:#00ff00,0.5:#ffff00,1.0:#ff0000",
+			"bar_bg_c": "#000040",
+			"bar_border_c": "#505000",
+			"border_w": 1,
+			"opacity": 0.8,
+			"zOrder": 1
+        },
+		{
+			"key": "icon",
+			"type": "pixmap",
+			"value": "Icons/LowTemp.png",
+			"rect": [12, 12, 76, 76],
+			"zOrder": 3
+		},
+		{
+			"key": "title",
+			"type": "text",
+			"value": "Init...",
+			"rect": [75, 12, 100, 48],
+			"zOrder": 2,
+			"color": "#ffffff",
+			"font": { "size": 32, "weight": 10 }
+		}
+    ]
+}

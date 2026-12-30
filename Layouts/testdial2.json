@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+    "id": "customlayout2",
+	"controller": "Encoder",
+    "items": [
+        {
+            "key": "title",
+            "type": "text",
+            "rect": [16, 25, 100, 25],
+            "font": { "size": 16, "weight": 600 },
+            "alignment": "left"
+        },
+		{
+		    "key": "bar2",
+            "type": "bar",
+            "subtype": 4,
+            "border_w": 0,
+            "rect": [16, 76, 100, 12],
+            "value": 55
+       	}
+    ]
+}

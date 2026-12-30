@@ -1,0 +1,95 @@
+ ToDo:
+ Fix DJMax Randomizer by providing path to exe/script with other means than hardcoding.
+ Fix DJMax connector by refreshing hwnd if it changes. - Write detection for hwnd changes; May be fixed
+ In the future send the data to already loaded plugins. Problem: sendmessage is not working for apps without GUI. So I either need a socket or rpc.
+ 
+
+ Changelog:
+ Version v.5.0.26.12.30
+ - Battery plugin has now charging 'animation'
+ - Plugins&Framework now exit properly
+ Version v.5.0.26.12.09
+ Reworked AHK_Compilation. 
+ It has now 2 important tasks: 
+ - Managing the communication between StreamDeck API by basic websocket
+ - Execution of plugins
+ EventReaction.ahk:
+ - It is managing variables between Plugin/StreamDeck API and also controls Event behavior for each plugin (default or special).
+ - Communication between main and ER is maintained by having a GUI with Sendmessage event handles.
+ - By splitting up the code it can be handled much better, the main thread performs better by not having to wait on pluginanswer.
+ - Events are now handled with (fake) multi-threading.
+ - Dials are now supported. DialDown/-Up/-Rotate events are able to sync with the bar.
+ - Dialrotate event are immediatly resolved with changing the bar value but may halt until bar does not change.
+	This improves bar performance massively and Dial events can be used for heavy tasks which otherwise would fire after every change.
+ Other changes:
+ - rework of JSON functions. JSon2Map and MapToJSONstr are now able to recursively manage json arrays, blocks, vars
+ Version v.4.8.26.11.05
+ - Overhaul of Razer functions. Fixed multiple issues with map data, logic and improved performance
+ - Fixed freezing issues with runbutton
+ - Fixed startup issue retrying multiple times in background
+ - Fixed NVPowerChange for not recognizing short button presses
+ - Every plugin is now a file. Calling is done directly here.
+ Version v4.7.26.07.05
+ - Added G1R save
+ Bugs: 
+ - Initial button ..\Icons are empty now when dragged to streamdeck. Some buttons need init.
+ - Razer buttons generate a circle (busy) mouse every 2 seconds. This is periodic so this has smth to do with the while loop.
+ Version v.4.6.26.02.23
+ - Added plugin energy. It toggles between energy profiles.
+ Version v.4.5.26.02.17
+ - Added plugin steambutton. It toggles between online states (online/icognito)
+ - Reworked logic of DJMR.
+ + Fixed Tile initialization & it shouldn't create unneccessary threads
+ Version v.4.4.25.06.17
+ - Updated Razer plugin
+ 	+Fixed all issues with last update. Now Battery charge&discharge should be visualized properly
+ Version v.4.3.25.04.06
+ - Updated Razer plugin to show disconnected devices
+   + Faster updates battery/device stats due to processing more data
+	+ Gives estimate of battery charge when connecting. Takes a while until real data is fetched
+ Bug: Sometimes charging value is stuck on 1
+ - Fixed NVSMI lib. Toggle is much faster and correct. +/- Keys are in sync with display
+ - Completely reworked NVSMI lib. Now object oriented and much simpler to maintain. 
+ Version v.4.2.24.04.14
+ - reworked RazerBattery-Plugin. Should use less CPU-Cycles by storing the position data
+ - fixed an issue where keyboard/mouse would not show a charge icon if connected by USB 
+ - fixed small bug where default powerlimit won't be applied when StreamDeck starts
+ Version v.4.1.24.02.28
+ - Uses now administration rights. This gets rid of awkward UAC circumventions with task scheduler.
+ + Implemented first version of Razer battery plugin.
+ - Reworked main logic of OnMessages()
+ ToDO: Test: Rework plugin system. Call plugins as object and make them threaded.
+ Version v.4.0.24.02.02
+ - Bug fixes:
+   + new check for error 255 in testrdp()
+   + Nightmode-Toggle new values. 
+ - Code cleanup
+ - Implemented key long press
+ - MonitorSwitch 3rd state including new ..\Icons: 2nd monitor only
+ - Added NVGPU_PWR_Change for changing powerlimit of the Nvidia GPU
+ - Added Day/Night mode toggle
+ - Fixed bug that vmtoggle appeared on wrong position. This is due to systemdidwakeup event.
+ - implemented logic for 'systemdidwakeup'-events
+ - +/- buttons work asynchronously now. Holding them will repeatedly execute the function directly.
+ - found out what error 255 for the VMToggle function means. This is a ssh exit code for a connection error.
+ - longpress MonitorSwitch-Button will switch to primary display.
+ - ToDo:
+	+ implement events for aquiring global config from StreamDeck. This is useful for static variables.
+ Version v.3.0.23.06.01
+ - small workaround for buttons not updating when system wakes up
+   ToDo: for loop calling (run) every button function to update data
+ - Implemented builtin Error events
+ - Rare Bug: button duplicates on wrong position (overlay over original button)
+ Version v.3.0.23.05.25
+ - refractured code: separated plugin logic into another script.
+   Now it is multi-threaded and multiple buttons can be used at the same time.
+   button-updates are received over WM_Copydata messages
+ Version v.2.0.23.05.24
+ - fixed long startup sequence by switching to ssh connection for status
+ - consolidated ssh connection into a function
+ - Restructured VM Toggle and imrpoved error handling
+ Version v.2.0.23.05.17
+ - Initial Release
+
+ Some basic info
+ jsonobj["event"]="DeviceDidConnect" is a solo event

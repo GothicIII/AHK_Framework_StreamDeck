@@ -1,0 +1,390 @@
+{
+  "Actions": [
+  {
+  "Icon": "Icons/FN", 
+  "Name": "AppKeyCombos", 
+  "States": [
+    {
+    "Image": "Icons/FN"
+    }
+  ], 
+  "UserTitleEnabled": false,
+  "SupportedInMultiActions": false,
+  "Tooltip": "Keycombinations override", 
+  "UUID": "com.gothiciii.AppKeyCombos"
+  },
+  {
+  "Icon": "Icons/PCM51", 
+  "Name": "AVR Toggle", 
+  "States": [
+    {
+    "TitleAlignment": "bottom", 
+    "FontSize": "8"
+    }
+  ], 
+  "UserTitleEnabled": false,
+  "SupportedInMultiActions": false,
+  "Tooltip": "Switches between Dolby Atmos and PCM5.1", 
+  "UUID": "com.gothiciii.avraudioformat"
+  },
+  {
+  "Icon": "Icons/clock", 
+  "Name": "DigitalClock", 
+  "States": [
+    {
+    "TitleAlignment": "middle", 
+    "FontSize": "11"
+    }
+  ], 
+  "UserTitleEnabled": false,
+  "SupportedInMultiActions": false,
+  "Tooltip": "Shows a simple clock", 
+  "UUID": "com.gothiciii.clock"
+  },
+  {
+  "Icon": "",
+  "Name": "Debug Plugin",
+  "Controllers": ["Encoder","Keypad"],
+    "Encoder": {
+    "layout": "nvmidial.json",
+      "TriggerDescription": {
+      "Push": "Play / Pause",
+      "Rotate": "Adjust Volume",
+      "Touch": "Play / Pause",
+      "LongTouch": "Skip Track"
+      }
+    },
+  "States": [
+    {
+    "Title": "Hellow",
+    "TitleAlignment": "bottom", 
+    "FontSize": "8",
+    "TitleColor": "#ff0000"
+    },
+    {
+    "Title": "Hello World",
+    "TitleAlignment": "middle", 
+    "FontSize": "18",
+    "TitleColor": "#00ff00"
+    }
+  ],
+  "UUID": "com.gothiciii.debug",
+  "DisableAutomaticStates": true
+  },
+  {
+  "Name": "DJMaxRandomizer - 1/3", 
+  "States": [
+    {
+    "TitleAlignment": "middle", 
+    "FontSize": "8",
+    "Title":"1/3 init"
+    },
+    {
+    "TitleAlignment": "middle", 
+    "FontSize": "12",
+    "Title":"1/3 init"
+    }
+  ], 
+  "UserTitleEnabled": false,
+  "SupportedInMultiActions": false,
+  "Tooltip": "DJMax Randomizer Connector", 
+  "UUID": "com.gothiciii.djmax.randomizer.first",
+  "DisableAutomaticStates": true
+  },
+  {
+  "Name": "DJMaxRandomizer - 2/3", 
+  "States": [
+    {
+    "TitleAlignment": "middle", 
+    "FontSize": "8",
+    "Title":"2/3 init"
+    }
+  ], 
+  "UserTitleEnabled": false,
+  "SupportedInMultiActions": false,
+  "Tooltip": "DJMax Randomizer Connector", 
+  "UUID": "com.gothiciii.djmax.randomizer.second"	
+  },
+  {
+  "Name": "DJMaxRandomizer - 3/3", 
+  "States": [
+    {
+    "TitleAlignment": "middle", 
+    "FontSize": "8",
+    "Title":"3/3 init"
+    },
+    {
+    "TitleAlignment": "middle", 
+    "FontSize": "12",
+    "Title":"3/3 init"
+    }
+  ], 
+  "UserTitleEnabled": false,
+  "SupportedInMultiActions": false,
+  "Tooltip": "DJMax Randomizer Connector", 
+  "UUID": "com.gothiciii.djmax.randomizer.third"	
+  },
+  {
+  "Icon": "", 
+  "Name": "Energy Plan", 
+  "States": [
+    {
+    "TitleAlignment": "middle", 
+    "FontSize": "6"
+    }
+  ], 
+  "UserTitleEnabled": false,
+  "SupportedInMultiActions": false,
+  "Tooltip": "Toggles energy profiles", 
+  "UUID": "com.gothiciii.energy"
+  },
+  {
+  "Icon": "", 
+  "Name": "EnergyTimer", 
+  "States": [
+    {
+    "TitleAlignment": "middle", 
+    "FontSize": "11"
+    }
+  ], 
+  "UserTitleEnabled": false,
+  "SupportedInMultiActions": false,
+  "Tooltip": "Counts up until an event is triggered", 
+  "UUID": "com.gothiciii.energytimer"
+  },
+  {
+  "Icon": "Icons/g1r", 
+  "Name": "G1R Save", 
+  "States": [
+    {
+    "TitleAlignment": "bottom", 
+    "FontSize": "9",
+    "TitleColor": "#FF8800"
+    }
+  ], 
+  "UserTitleEnabled": false,
+  "SupportedInMultiActions": false,
+  "Tooltip": "Create Quicksave in G1R", 
+  "UUID": "com.gothiciii.gothicr"
+  },
+  {
+  "Icon": "Icons/error", 
+  "Name": "KillButton", 
+  "States": [
+    {
+    "TitleAlignment": "middle", 
+    "FontSize": "8"
+    }
+  ], 
+  "UserTitleEnabled": false,
+  "SupportedInMultiActions": false,
+  "Tooltip": "Kill current foreground Application", 
+  "UUID": "com.gothiciii.kill"
+  },
+  {
+  "Icon": "Icons/DualMonitor", 
+  "Name": "MonitorToggle", 
+  "States": [
+    {
+    "Image": "Icons/DualMonitor",
+    "TitleAlignment": "bottom", 
+    "FontSize": "6"
+    }
+  ], 
+  "UserTitleEnabled": false,
+  "SupportedInMultiActions": false,
+  "Tooltip": "Toggles between Single and Dual monitor", 
+  "UUID": "com.gothiciii.monitorswitch.action"
+  },
+  {
+  "Icon": "Icons/DayNight",
+  "Name": "Toggle Night/Day mode",
+  "States": [
+    {
+    "Image": "Icons/DayNight",
+    "TitleAlignment": "bottom", 
+    "FontSize": "6"
+    }
+  ],
+  "UserTitleEnabled": false,	  
+  "SupportedInMultiActions": false,
+  "Tooltip": "Toggle between Night and Day mode. - Not working", 
+  "UUID": "com.gothiciii.nightmode.toggle"	
+  },
+  {
+  "Icon": "",
+  "Name": "crtl GPU Power",
+  "Controllers": ["Encoder","Keypad"],
+    "Encoder": {
+    "layout": "Layouts/nvmidial.json"
+    },
+  "States": [
+    {
+    "Image": "",
+    "TitleAlignment": "middle", 
+    "FontSize": "16"
+    }
+  ],
+  "UserTitleEnabled": false,	  
+  "SupportedInMultiActions": false,
+  "Tooltip": "Show Powerlimit for primary Nvidia GPU", 
+  "UUID": "com.gothiciii.nvsmi.pwrstat"	
+  },
+  {
+  "Icon": "Icons/Minus",
+  "Name": "NV GPU decrease Powerlimit",
+  "States": [
+    {
+    "Image": "Icons/Minus",
+    "TitleAlignment": "middle", 
+    "FontSize": "16"
+    }
+  ],
+  "UserTitleEnabled": false,	  
+  "SupportedInMultiActions": false,
+  "Tooltip": "Decrease Powerlimit for primary Nvidia GPU", 
+  "UUID": "com.gothiciii.nvsmi.pwrstat.dec"
+  },
+  {
+  "Icon": "Icons/Plus",
+  "Name": "NV GPU increase Powerlimit",
+  "States": [
+    {
+    "Image": "Icons/Plus",
+    "TitleAlignment": "middle", 
+    "FontSize": "16"
+    }
+  ],
+  "UserTitleEnabled": false,	  
+  "SupportedInMultiActions": false,
+  "Tooltip": "Increase Powerlimit for primary Nvidia GPU", 
+  "UUID": "com.gothiciii.nvsmi.pwrstat.inc"	
+  },
+  {
+  "Icon": "Icons/Razer/battery_unknown_@2x", 
+  "Name": "Razer battery status - mouse", 
+  "States": [
+    {
+    "Image": "Icons/Razer/battery_unknown_@2x",
+    "Title": "Battery Indicator",
+    "TitleAlignment": "bottom", 
+    "FontSize": "8"
+    }
+  ],
+  "UserTitleEnabled": false,	  
+  "SupportedInMultiActions": false,
+  "Tooltip": "Show battery of razer devices", 
+  "UUID": "com.gothiciii.razer.battery"
+  },
+  {
+  "Icon": "Icons/Razer/battery_unknown_@2x", 
+  "Name": "Razer battery status - keyboard", 
+  "States": [
+    {
+    "Image": "Icons/Razer/battery_unknown_@2x",
+    "Title": "Battery Indicator",
+    "TitleAlignment": "bottom", 
+    "FontSize": "8"
+    }
+  ],
+  "UserTitleEnabled": false,	  
+  "SupportedInMultiActions": false,
+  "Tooltip": "Show battery of razer devices", 
+  "UUID": "com.gothiciii.razer.battery.kb"
+  },
+  {
+  "Icon": "Icons/GPU", 
+  "Name": "Reset GPU", 
+  "States": [
+    {
+    "Image": "Icons/GPU",
+    "Title": "Reset GPU",
+    "TitleAlignment": "bottom", 
+    "FontSize": "6"
+    }
+  ],
+  "UserTitleEnabled": false,	  
+  "SupportedInMultiActions": false,
+  "Tooltip": "quickly restart GPU driver", 
+  "UUID": "com.gothiciii.reset.gpu.driver"
+  },
+  {
+  "Icon": "Icons/DS4Windows", 
+  "Name": "DS4Windows", 
+  "States": [
+    {
+    "Image": "Icons/DS4Windows",
+    "TitleAlignment": "bottom", 
+    "FontSize": "11"
+    }
+  ], 
+  "UserTitleEnabled": false,
+  "SupportedInMultiActions": false,
+  "Tooltip": "Runs DS4Windows", 
+  "UUID": "com.gothiciii.runbutton"
+  },
+  {
+  "Icon": "Icons/LosslessScaling", 
+  "Name": "LosslessScaling", 
+  "States": [
+    {
+    "Image": "Icons/LosslessScaling",
+    "TitleAlignment": "bottom", 
+    "FontSize": "11"
+    }
+  ], 
+  "UserTitleEnabled": false,
+  "SupportedInMultiActions": false,
+  "Tooltip": "Runs Lossless Scaling", 
+  "UUID": "com.gothiciii.runbuttonls"
+  },
+  {
+  "Icon": "Icons/Steam", 
+  "Name": "Steambutton", 
+  "States": [
+    {
+    "Image": "Icons/Steam"
+    }
+  ], 
+  "UserTitleEnabled": false,
+  "SupportedInMultiActions": false,
+  "Tooltip": "Toggles Online/Icognito", 
+  "UUID": "com.gothiciii.steambutton"
+  },
+  {
+  "Icon": "Icons/WindowsXP", 
+  "Name": "Toggle VM", 
+  "States": [
+    {
+    "Image": "Icons/WindowsXP",
+    "TitleAlignment": "bottom", 
+    "FontSize": "6"
+    }
+  ],
+  "UserTitleEnabled": false,	  
+  "SupportedInMultiActions": false,
+  "Tooltip": "runs or shutdowns Windows XP VM", 
+  "UUID": "com.gothiciii.vmtoggle.action"
+  }
+  ],
+  "SDKVersion": 2,
+  "Author": "GothicIII",
+  "CodePath": "AHK_AdminLauncher.exe",
+  "Description": "Useful Actions based on AHK",
+  "Name": "AHK Plugin Compilation",
+  "Icon": "DualMonitor",
+  "URL": "https://github.com/GothicIII/AHK_StreamDeck_lib",
+  "Version": "4",
+  "Category": "AHK Plugins",
+  "CategoryIcon": "Icons/AHK",
+  "OS": [
+  {
+    "Platform": "windows",
+    "MinimumVersion" : "10"
+  }
+  ],
+  "Software":
+  {
+    "MinimumVersion" : "4.1"
+  }
+}
