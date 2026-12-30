@@ -25,7 +25,7 @@ The header of the plugins files contain the json data from which manifest.json i
 
 A simple plugin e.g. to display a String and a png can be done with 2 lines of code without editing AHK Framework or ER.
 
-Please look into lib/com.gothiciii.debug.ahk for examples.
+Please look into plugins/com.gothiciii.debug.ahk for examples.
 
 ### Installation
 1. clone this repo
