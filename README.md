@@ -73,6 +73,7 @@ Please look into plugins/com.gothiciii.debug.ahk for examples.
 Look [Here](https://github.com/GothicIII/AHK_Framework_StreamDeck/blob/main/Plugins/README.MD)
 
 ### ToDo
-Implement custom event: longkeypress
-Create more icons
-Maybe look into communication between seperate privilage level to split plugins with Admin_rights and without.
+-Implement custom event: longkeypress
+-Create more icons
+-Maybe look into communication between seperate privilage level to split plugins with Admin_rights and without.
+-Implement property inspector to interact with StreamDeck Gui
