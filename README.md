@@ -30,14 +30,19 @@ Please look into lib/com.gothiciii.debug.ahk for examples.
 ### Installation
 1. clone this repo
 2. [Go to AHKv2 website](https://www.autohotkey.com/v2/) and get yourself a "AutoHotkey64.exe". Put it into the repo directory
-3. Download [ahk2exe](https://github.com/AutoHotkey/Ahk2Exe)
+4. Download [ahk2exe](https://github.com/AutoHotkey/Ahk2Exe)
+   
    a) For Admin rights (strongly recommended) compile AHK_AdminLauncher.ahk
+   
    or
+   
    b) compile AHK_Framework.ahk and edit in manifest.json the "CodePath" attribute to match the .exe
-4. <Optional> Remove not needed plugins its folder. (Some plugins won't work without admin permissions, so remove those to stop errors) 
+5. <Optional> Remove not needed plugins its folder. (Some plugins won't work without admin permissions, so remove those to stop errors) 
    Then use buildmanifest.ahk (drag onto AutoHotkey64.exe) to rebuild the manifest.json. Recheck the "CodePath" attribute
-5. a) Navigate to %AppData%\Elgato\StreamDeck\Plugins\ and create a folder com.gothiciii.ahk.plugin.compilation.sdPlugin. Copy everything from the repo to this directory.
+6. a) Navigate to %AppData%\Elgato\StreamDeck\Plugins\ and create a folder com.gothiciii.ahk.plugin.compilation.sdPlugin. Copy everything from the repo to this directory.
+   
    or
+   
    b) Create a zip file from the repo directory and call it com.gothiciii.ahk.plugin.compilation.streamdeck. Double click it to install.
 7. Run StreamDeck and a new category "AHK Plugins" should be in the list.
 8. Use them as usual
@@ -45,11 +50,17 @@ Please look into lib/com.gothiciii.debug.ahk for examples.
 ### Create your own plugin
 1. Create the .ahk in Plugins. Recommended: Use com.gothiciii.debug.ahk as foundation.
    Plugins get multiple parameter from AHK Framework (up to 5).
+   
    1st: hwnd of the websocket window (which is AHK_Framework). Needed for callback.
+   
    2nd: context this is a uuid from streamdeck of the tile to target
+   
    3rd: event from StreamDeck
+   
    4th: function to call (usually the name of the plugin; override in AHK_Framework.ExecPlugin())
+   
    5th: optional extra parameter
+   
    Usually plugins do something based on an event. They exit after processing it. (while loops need edits in AHK_Framework/EventReaction!)
    Any permanent needed variables need rules in EventReaction!
 3. Edit the header according to your needs. They are read by BuildManifest.ahk later.
