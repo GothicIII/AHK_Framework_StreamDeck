@@ -1,5 +1,5 @@
 # AHK_Framework_StreamDeck
-Continuuation of this project https://github.com/GothicIII/AHK_StreamDeck_lib
+Continuation of this project https://github.com/GothicIII/AHK_StreamDeck_lib
 
 This AHK framework is completely written in AHK and communicates with the StreamDeck API to draw tiles. It currently supports keypads, dials and pretty much all API event calls from StreamDeck SDK.
 It has a plugin based system so plugins in the plugin-folder can be added/removed at runtime.
@@ -74,6 +74,9 @@ Look [Here](https://github.com/GothicIII/AHK_Framework_StreamDeck/blob/main/Plug
 
 ### ToDo
 -Implement custom event: longkeypress
+
 -Create more icons
+
 -Maybe look into communication between seperate privilage level to split plugins with Admin_rights and without.
+
 -Implement property inspector to interact with StreamDeck Gui
