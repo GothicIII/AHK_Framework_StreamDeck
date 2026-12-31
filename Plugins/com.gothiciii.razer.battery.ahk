@@ -27,7 +27,7 @@
 ;###],
 ;###"UserTitleEnabled": false,	  
 ;###"SupportedInMultiActions": false,
-;###"Tooltip": "Show battery of razer devices", 
+;###"Tooltip": "Show battery of razer devnames", 
 ;###"UUID": "com.gothiciii.razer.battery.kb"
 ;###}
 #SingleInstance Off
@@ -50,7 +50,6 @@ razer_batterystats_loop(context,event,devtype,devname)
 {
 	;must end with '\'
 	path:= A_Temp "\..\Razer\RazerAppEngine\User Data\Logs\", logdata:=Map()
-
 	while (WinExist("ahk_id" A_Args[1]))
 	{
 		if !logdata.has(devname) or !logdata[devname].Has("try") or logdata[devname].Get("try")>10
@@ -69,9 +68,10 @@ razer_batterystats_loop(context,event,devtype,devname)
 			obj.stopanim()
 		if WinExist("ahk_id" A_Args[1])
 			try Postmessage(0x5555,logdata[devname]["batlvl"] * 0x10 + logdata[devname]["try"], devtype * 0x10 + logdata[devname]["batstatus"])
-		;try FileAppend(A_MM "." A_DD "._" A_Hour ":" A_Min ":" A_Sec "; " logdata[device]["try"] " : " device " : " logdata[device]["filename"] " : " logdata[device]["batlvl"] "; " logdata[device]["timestamp"] ", charge? " logdata[device]["batstatus"] "`n","F:\RazerBat.log")
+		;try FileAppend(A_MM "." A_DD "._" A_Hour ":" A_Min ":" A_Sec "; " logdata[devname]["try"] " : " devname " : " logdata[devname]["filename"] " : " logdata[devname]["batlvl"] "; " logdata[devname]["timestamp"] ", charge? " logdata[devname]["batstatus"] "`n","F:\RazerBat.log")
 		; NICHT VERGESSEN!
 		Sleep 20000
+		
 	}
 	Return
 }
@@ -92,8 +92,10 @@ CreateMapdataAllLogs(path, device, context, firstrun)
 			logdataentry.Set("timestamp",data["timestamp"],"batstatus",data["batstatus"],"batlvl",data["batlvl"],"filename",A_LoopFileName,"try",0,"debug",data["debug"])
 		; Try to minimize CPU spikes
 		if WinExist("ahk_id" A_Args[1]) and !firstrun
+		{
 			CreateJSON_Answer(context, "Loading...", "..\Icons\Loading_" cnt++ ".png")
-		Sleep 250
+			Sleep 150
+		}
 	}
 	Return logdataentry
 }
@@ -167,7 +169,6 @@ ReadLatestLine(curlogfile, path, device)
 			break
 		}
 	batlvl:=SubStr(logfile,batlvlpos,batend)
-	;logdata_new.Set(model,Map("timestamp",timestamp,"batstatus",chargestatus,"batlvl",batlvl,"filename",curlogfile,"debug", "`nbeg:" beginpos "`nank:" ankerpos "`nend:" endpos))
 	logdata_new.Set("timestamp",timestamp,"batstatus",chargestatus,"batlvl",batlvl,"filename",curlogfile,"debug", "`nbeg:" beginpos "`nank:" ankerpos "`nend:" endpos)
 	Return logdata_new
 }
@@ -194,18 +195,20 @@ class ChargingAnim
 		this.process:=ObjBindMethod(this, "animloop")
 		this.context:=context
 		this.batlvl:=batlvl
+		this.sleeptime:=1500
 	}
 	
 	startanim()
 	{
 		ChargingAnim.running:=1
-		SetTimer this.process, 2000
+		; Need to calculate loop duration else main thread will be interrupted and halts data collection
+		SetTimer(this.process, (5-this.batlvl//25+1)*this.sleeptime)
 	}
 	
 	stopanim()
 	{
 		ChargingAnim.running:=0
-		SetTimer this.process, 0
+		SetTimer(this.process, 0)
 	}
 	
 	animloop()
@@ -214,7 +217,7 @@ class ChargingAnim
 		{
 			ConstructJson(this.context,"setImage",Map("image","Icons/Razer/battery" (5-maxcnt)*25 "_chrg_@2x.png"))
 			maxcnt--
-			sleep 2000
+			sleep this.sleeptime
 		}
 	}
 }
