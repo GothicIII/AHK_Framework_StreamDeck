@@ -13,14 +13,15 @@ send receive json events.
 The AHK Framework forwards those events to the Event Processor (Event Reaction) which hold variables in memory and forwards 
 exec signals with parameters (based on event/plugin) back to the AHK Framework.
 Finally AHK Framework executes each plugin and those plugins can directly callback the Streamdeck API by using the websocket listener from AHK Framework to update their tiles/dials.
+AHK_Framework also tracks the pid from each plugin to kill them when neccessary.
 
 To communicate between the AHK Framework, plugins and EventProcessor the Windows message events are used (mainly WM_Copydata). They trigger on snd/rcv events so pseudo-
 multitasking is achieved (remains at 1 thread per module but may spawn async subprocesses).
 
 The Event Processor (ER) gets all events and decides which variables to store/process and passthroughs those as exec signal params to AHK Framework (which executes them).
 
-Plugins controls what happens with their corresponding tile and updates it. They usually don't run permanently. They receive the context (to callback), the event and optional extra parameter.
-Each plugin has a uuid which is written in the manifest.json. That uuid SHOULD exist as .ahk in the plugins-folder. Exceptions are done in AHK Framework (func ExecPlugins()).
+Plugins control what happens with their corresponding tile and update it. They usually don't run permanently. They receive the context (to callback), the event and optional extra parameter.
+Each plugin has an uuid which is written in the manifest.json. That uuid SHOULD exist as .ahk in the plugins-folder. Exceptions are done in AHK Framework (func ExecPlugins()).
 The header of the plugins files contain the json data from which manifest.json is build.
 
 A simple plugin e.g. to display a String and a png can be done with 2 lines of code without editing AHK Framework or ER.
@@ -61,7 +62,8 @@ Please look into plugins/com.gothiciii.debug.ahk for examples.
    
    5th: optional extra parameter
    
-   Usually plugins do something based on an event. They exit after processing it. (while loops need edits in AHK_Framework/EventReaction!)
+   Usually plugins do something based on an event. They exit after processing it.
+   While loops need edits in AHK_Framework/EventReaction!
    Any permanent needed variables need rules in EventReaction!
 3. Edit the header according to your needs. They are read by BuildManifest.ahk later.
 4. For dials put your layout.json in Layouts.
